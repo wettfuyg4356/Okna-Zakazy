@@ -1,0 +1,447 @@
+/* =========================================================
+   enhancements.css — исправления и улучшения интерфейса
+   (слайдер, таймер, модальные окна, формы, мобильное меню)
+   ========================================================= */
+
+/* ---------- Слайдер (преимущества / услуги) ---------- */
+.benefits-wrap.is-slider,
+.services-row.is-slider {
+  display: block;
+  overflow: hidden;
+  position: relative;
+}
+
+.slider-track {
+  display: flex;
+  align-items: stretch;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.slider-track > .benefits__item {
+  flex: 0 0 33.3333%;
+  max-width: 33.3333%;
+  box-sizing: border-box;
+  padding: 0 12px;
+  min-height: 150px;
+}
+
+/* Карточки услуг широкие: по одной на экране, по две только на очень широком */
+.services-row.is-slider .slider-track > * {
+  flex: 0 0 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 0 12px;
+  float: none;
+  min-height: 0;
+}
+
+.slider-dots {
+  display: flex;
+  justify-content: center;
+  gap: 9px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.slider-dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #b8b8b8;
+  cursor: pointer;
+  transition: background 0.25s, transform 0.25s;
+}
+
+.slider-dot:hover {
+  background: #7a7a7a;
+}
+
+.slider-dot.is-active {
+  background: #008f29;
+  transform: scale(1.35);
+}
+
+.benefits__arrow,
+.services__arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: background 0.25s, transform 0.25s, opacity 0.25s;
+  user-select: none;
+}
+
+.benefits__arrow:hover,
+.services__arrow:hover {
+  background: rgba(0, 143, 41, 0.12);
+  transform: scale(1.1);
+}
+
+.benefits__arrow.is-disabled,
+.services__arrow.is-disabled {
+  opacity: 0.3;
+  cursor: default;
+  pointer-events: none;
+}
+
+.benefits__item {
+  text-align: center;
+  transition: transform 0.25s;
+}
+
+.benefits__item:hover {
+  transform: translateY(-4px);
+}
+
+@media (max-width: 991px) {
+  .slider-track > .benefits__item {
+    flex-basis: 50%;
+    max-width: 50%;
+  }
+}
+
+@media (max-width: 575px) {
+  .slider-track > .benefits__item {
+    flex-basis: 100%;
+    max-width: 100%;
+  }
+}
+
+@media (min-width: 1200px) {
+  .services-row.is-slider .slider-track > * {
+    flex-basis: 50%;
+    max-width: 50%;
+  }
+}
+
+/* ---------- Таймер акции ---------- */
+.countdown-text {
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.count-wrap {
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+
+.count {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 84px;
+  height: 94px;
+  padding-top: 10px;
+  border: 2px solid rgba(255, 255, 255, 0.55);
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.28);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+  color: #fff;
+  font-size: 12px;
+  line-height: 1.2;
+  text-align: center;
+  transition: transform 0.2s;
+}
+
+.count > span {
+  display: block;
+  margin-top: 6px;
+  font-family: "NeoSansCyr-Medium", sans-serif;
+  font-size: 30px;
+  font-variant-numeric: tabular-nums;
+}
+
+.count.count_4 > span {
+  color: #ffd45e;
+}
+
+.count.is-ticking {
+  animation: countPulse 0.35s ease-out;
+}
+
+@keyframes countPulse {
+  50% { transform: scale(1.07); }
+}
+
+.countdown--finished .count-wrap {
+  opacity: 0.55;
+}
+
+.countdown-finished-message {
+  margin-top: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #ffd45e;
+}
+
+/* ---------- Модальные окна ---------- */
+.overlay.is-visible {
+  display: block;
+  z-index: 10000;
+}
+
+.header-modal.is-open,
+.services-modal.is-open,
+.sert-modal.is-open,
+.box-modal.is-open {
+  display: block !important;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10001;
+  width: min(580px, calc(100vw - 30px));
+  max-height: calc(100vh - 30px);
+  overflow: auto;
+  border-radius: 6px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+}
+
+.services-modal.is-open:has(> img) {
+  width: auto;
+  max-width: calc(100vw - 30px);
+  background: #fff;
+}
+
+.services-modal.is-open > img {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100vh - 90px);
+  margin: 0 auto;
+}
+
+body.modal-open {
+  overflow: hidden;
+}
+
+.header-modal__close,
+.services-modal__close {
+  z-index: 2;
+  width: 36px;
+  height: 36px;
+  line-height: 30px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 50%;
+}
+
+/* ---------- Формы и уведомления ---------- */
+.form-control-error {
+  border-color: #d9534f !important;
+  box-shadow: 0 0 0 2px rgba(217, 83, 79, 0.25) !important;
+}
+
+.field-error {
+  display: block;
+  margin-top: 4px;
+  color: #d9534f;
+  font-size: 12px;
+}
+
+.site-toast {
+  position: fixed;
+  top: 80px;
+  right: 24px;
+  z-index: 10002;
+  max-width: 340px;
+  padding: 14px 18px;
+  border-radius: 6px;
+  background: #fff;
+  border-left: 4px solid #008f29;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
+  color: #222;
+  font-size: 14px;
+  opacity: 0;
+  transform: translateX(20px);
+  transition: opacity 0.3s, transform 0.3s;
+  pointer-events: none;
+}
+
+.site-toast.is-visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.site-toast.is-error {
+  border-left-color: #d9534f;
+}
+
+/* ---------- Просмотр фотографий / сертификатов ---------- */
+.site-lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 10003;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+  background: rgba(0, 0, 0, 0.85);
+}
+
+.site-lightbox.is-open {
+  display: flex;
+}
+
+.site-lightbox img {
+  max-width: 100%;
+  max-height: 100%;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.6);
+}
+
+.site-lightbox__close {
+  position: absolute;
+  top: 18px;
+  right: 24px;
+  width: 42px;
+  height: 42px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  font-size: 30px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.site-lightbox__close:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* ---------- Кнопка «наверх» и мобильное меню ---------- */
+.smooth-scroll {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.smooth-scroll.is-visible {
+  display: block;
+  z-index: 900;
+}
+
+@media (max-width: 767px) {
+  .navbar-collapse.is-open {
+    display: block !important;
+    max-height: calc(100vh - 60px);
+    overflow-y: auto;
+  }
+}
+
+/* ---------- Доступность и анимации ---------- */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid #008f29;
+  outline-offset: 2px;
+}
+
+.slider-track.is-animating {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* =========================================================
+   Карточки услуг: ровная зелёная кнопка
+   ========================================================= */
+.service-text {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 20px;
+}
+
+.service-text > p {
+  flex: 0 0 auto;
+}
+
+.service-button {
+  position: static;
+  align-self: flex-start;
+  margin-top: auto;
+  padding-top: 14px;
+}
+
+.service-button .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  height: auto;
+  min-height: 42px;
+  white-space: normal;
+  line-height: 1.2;
+}
+
+@media (max-width: 580px) {
+  .service-text {
+    height: auto;
+    min-height: 220px;
+  }
+}
+
+/* =========================================================
+   Плавность и производительность
+   ========================================================= */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Тяжёлые блоки за экраном не отрисовываются, пока не появятся в области видимости */
+#reviews,
+#documents,
+#about,
+.map-wrapper {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 600px;
+}
+
+/* Мягкое появление контента при прокрутке (только если включён JS) */
+.js-reveal .reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.js-reveal .reveal.is-revealed {
+  opacity: 1;
+  transform: none;
+}
+
+/* Кнопки: плавный отклик вместо резкой смены фона */
+.btn {
+  transition: transform 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
+}
+
+.btn:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+/* Убираем «тяжёлую» анимацию всех свойств у старого fancybox-элемента */
+.fancybox-close {
+  transition: opacity 0.2s ease !important;
+}
